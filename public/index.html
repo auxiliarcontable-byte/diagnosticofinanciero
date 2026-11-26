@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.sheetjs.com https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://*.auxiliarcontable.workers.dev blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Sistema de Diagnóstico Financiero v7.1.1</title>
+<title>Sistema de Diagnóstico Financiero v7.1.2</title>
 <!-- Librería externa para procesamiento de archivos Excel (XLSX / CSV).
      A8: SheetJS 0.20.3 desde su CDN oficial (corrige CVE-2023-30533 y CVE-2024-22363;
      la versión 0.18.5 de npm/jsDelivr ya no recibe correcciones).
@@ -438,7 +438,7 @@ table.frd-table td.num { font-family: var(--font-mono); }
 
     <header class="frd-header">
       <div>
-        <h1 class="frd-title">Sistema de Diagnóstico Financiero <span class="frd-version" id="versionSistema" title="Versión del sistema">v7.1.1</span></h1>
+        <h1 class="frd-title">Sistema de Diagnóstico Financiero <span class="frd-version" id="versionSistema" title="Versión del sistema">v7.1.2</span></h1>
         <p class="frd-subtitle">Captura los estados financieros, y el sistema calcula, diagnostica, prioriza y recomienda acciones concretas — no solo razones financieras.</p>
       </div>
       <div class="frd-stamp green" id="stamp">
@@ -1096,7 +1096,7 @@ const days = n => Number.isFinite(n) ? n.toFixed(0)+" días" : "—";
    - Anualización en un solo lugar (V-M2): anualizar(id, valor).
 ========================================================================= */
 const ESQUEMA_VERSION = 5;   // v5.0 (Fase 3): almacenamiento propio, campos de valor y colecciones de la Fase 3 (esquema 4 = v4.0)
-const VERSION_SISTEMA = "7.1.1";   // identificador visible de la versión estable (título, respaldos y exportaciones)
+const VERSION_SISTEMA = "7.1.2";   // identificador visible de la versión estable (título, respaldos y exportaciones)
 const EPS = 1e-9;
 function noEvaluable(n){ return n==="no_aplica" || n==="sin_dato"; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -5278,6 +5278,7 @@ function ejecutarAutodiagnostico(){
   return {total:pruebas.length, fallas, pruebas};
 }
 const NOTAS_VERSION_3 = [
+  ["Versión 7.1.2 (IA gratuita con Workers AI)", "Sin cambios en fórmulas, indicadores, metas, semáforos, veredicto ni cálculos de valor. La pasarela puede usar la IA gratuita de Cloudflare (Workers AI, modelo GLM-4.7-Flash) con un cupo diario que se renueva a medianoche UTC (5:00 p. m. en Hermosillo). En ese caso el sistema indica que la consulta no tiene costo en lugar de mostrar un costo máximo en dólares, y si el cupo se agota lo avisa con claridad. La verificación de las respuestas (cifras solo desde la evidencia) es la misma."],
   ["Versión 7.1.1 (IA en modo demostración)", "Sin cambios en fórmulas, indicadores, metas, semáforos, veredicto ni cálculos de valor. Si la pasarela de IA está en modo demostración (sin retención cero verificada), el sistema lo indica en «Conexión con la IA» y en la confirmación de cada envío, y recomienda usar solo empresas ficticias. Con retención cero verificada, el comportamiento es igual al de la v7.1."],
   ["Versión 7.1 (creación de valor automática)", "Sin cambios en fórmulas, indicadores, metas, semáforos ni veredicto. En «Creación de valor» el WACC se calcula solo en cada periodo: Kd = gastos financieros anualizados ÷ deuda con costo (promedio con saldo inicial; si no, al cierre), t = tasa del NOPAT, D y E en libros al cierre y Ke por CAPM con los parámetros de mercado que capturas (tasa libre de riesgo, prima de mercado y prima país), prima por tamaño de 3 % (editable) y beta sugerida de la industria comparable (Damodaran, enero 2026, reapalancada con la D/E de cada periodo) o capturada. El WACC capturado (directo o calculadora) sigue disponible en el modo «capturado». Con utilidad antes de impuestos cero o negativa, sin tasa capturada el NOPAT usa la tasa legal de ISR (30 %). El saldo mínimo de efectivo, si no se captura, es de 15 días de egresos operativos de efectivo (ventas − utilidad de operación − depreciación) en Creación de valor, el simulador y la proyección a 12 meses; el flujo de 13 semanas no cambia. Esquema 5.8: los datos guardados con la v7.1 se abren en solo lectura en la v7.0."],
   ["Versión 7.0 (Fase 5: plataforma multiempresa)", "Sin cambios en fórmulas, indicadores, metas, semáforos ni veredicto. Pestaña «Empresas»: cartera con el último periodo de cada empresa, su situación general, su tendencia y el estado de sus decisiones; comparación entre empresas con avisos de comparabilidad (tipo de periodo, fecha de corte, sector y metas propias) y la mediana del grupo como referencia; benchmarks sectoriales por empresa (solo referencia); consolidado simple por suma de periodos con las mismas fechas y la misma unidad declarada, sin eliminaciones entre compañías, y su seguimiento en el tiempo; grupos de empresas guardados; exportación a Excel. Los agentes siguen trabajando por empresa. Corrige que la dirección de la pasarela de IA se perdiera al recargar la página."],
@@ -7238,7 +7239,7 @@ function prepararPestanas(){
    Nada de este bloque cambia fórmulas, indicadores, semáforos ni el veredicto.
 ========================================================================= */
 const ESQUEMA_MENOR = 8;                 // 8 = v7.1 (WACC automático: costoCapital.modo y costoCapital.mercado); 7 = Fase 5 (grupos de empresas WS.grupos); 6 = etapa 4.1 (bitácora de agentes emp.agentes); 1 = etapa 3.1; 2 = etapa 3.2 (decisiones); 3 = etapa 3.3 (simulaciones guardadas, emp.escenarios congelada); 4 = etapa 3.4 (calculadoValor, tasa del NOPAT, WACC por calculadora); 5 = v5.0 (proyecciones y supuestos de proyección)
-const VERSION_MOTOR_F3 = "7.1.1";   // identificador del motor vigente (desde la Fase 4 coincide con VERSION_SISTEMA)
+const VERSION_MOTOR_F3 = "7.1.2";   // identificador del motor vigente (desde la Fase 4 coincide con VERSION_SISTEMA)
 const MAX_SIMULACIONES = 100, MAX_PROYECCIONES = 30, MAX_DECISIONES = 100, MAX_MEDICIONES_DEC = 48, MAX_VERSIONES_SUP = 30, MAX_SUPUESTOS = 100;
 const UNIDADES_PRESENTACION = {pesos:1, miles:1000, millones:1000000};
 const ETIQUETA_UNIDAD = {pesos:"pesos", miles:"miles de pesos", millones:"millones de pesos"};
@@ -10346,7 +10347,7 @@ function costoMaximoEstimadoF4(res){
 }
 function resumenEnvioF4(res, est){
   const n = Object.values(res.paquetes).reduce((s, q)=>s + q.evidencia.length, 0), txt = Object.values(res.paquetes).reduce((s, q)=>s + q.textosUsuario.length, 0);
-  return `Se enviarán a la pasarela de IA ${Object.keys(res.paquetes).length} paquete(s) (${res.ruta.agentes.map(a=>NOMBRE_AGENTE_F4[a]).join(", ")}) con ${n} datos y ${txt} texto(s) tuyo(s), SIN el nombre de la empresa. ${est && est.modoDemostracion ? "MODO DEMOSTRACIÓN: la pasarela NO tiene la retención cero verificada, así que el proveedor de IA puede conservar temporalmente lo que se envía; usa solo empresas ficticias." : "El proveedor no los conserva (retención cero verificada por la pasarela)."} Costo máximo estimado de esta consulta: US$ ${costoMaximoEstimadoF4(res).toFixed(2)}. Puedes revisar exactamente lo que se envía en «Ver exactamente lo que se enviaría».`;
+  return `Se enviarán a la pasarela de IA ${Object.keys(res.paquetes).length} paquete(s) (${res.ruta.agentes.map(a=>NOMBRE_AGENTE_F4[a]).join(", ")}) con ${n} datos y ${txt} texto(s) tuyo(s), SIN el nombre de la empresa. ${est && est.modoDemostracion ? "MODO DEMOSTRACIÓN: la pasarela NO tiene la retención cero verificada, así que el proveedor de IA puede conservar temporalmente lo que se envía; usa solo empresas ficticias." : "El proveedor no los conserva (retención cero verificada por la pasarela)."} ${est && est.gratuita ? "Sin costo: se usa la IA gratuita de Cloudflare dentro de su cupo diario (se renueva a las 5:00 p. m. de Hermosillo)." : `Costo máximo estimado de esta consulta: US$ ${costoMaximoEstimadoF4(res).toFixed(2)}.`} Puedes revisar exactamente lo que se envía en «Ver exactamente lo que se enviaría».`;
 }
 let _ultimaIAF4 = null;
 async function enviarAgentesUIF4(){
@@ -10355,7 +10356,7 @@ async function enviarAgentesUIF4(){
   if(!prev.ruta.agentes.length){ await avisar("La revisión previa bloqueó a todos los agentes de esta consulta: corrige primero lo que indica."); return; }
   const c = configIAF4();
   if(!c.codigo){ await avisar("Captura tu código de invitación de la pasarela en «Conexión con la IA»."); return; }
-  const est = await estadoPasarelaF4();
+  const est = await estadoPasarelaF4(); _estadoPasarelaF4 = est;
   if(!est.alcanzable || !est.habilitada){ await avisar(est.alcanzable ? "La pasarela no tiene la retención cero verificada (RZ-05): la IA no está disponible. El resto del sistema funciona igual." : "No se pudo contactar la pasarela de IA: " + est.motivo + ". El resto del sistema funciona igual."); return; }
   if(!await confirmar(resumenEnvioF4(prev, est), {si:"Enviar a los agentes"})) return;
   const cont = document.getElementById("asistenteResultadoF4");
@@ -10455,7 +10456,7 @@ function conexionIAHTMLF4(){
     <div class="frd-track-form" style="flex-wrap:wrap;"><div class="fld"><label for="pasarelaUrlF4">Dirección de la pasarela</label><input type="text" id="pasarelaUrlF4" style="width:320px;" value="${esc(c.url)}"></div>
       <div class="fld"><label for="pasarelaCodigoF4">Código de invitación</label><input type="password" id="pasarelaCodigoF4" style="width:200px;" autocomplete="off" value="${esc(c.codigo)}"></div>
       <button type="button" onclick="guardarConfigUIF4()">Guardar y comprobar</button></div>
-    <p style="font-size:11.5px;">${est}</p></details>`;
+    <p style="font-size:11.5px;">${est}${e && e.alcanzable && e.gratuita ? " IA gratuita de Cloudflare (Workers AI, modelo GLM-4.7-Flash): cupo diario que se renueva a las 5:00 p. m. (Hermosillo); si se agota, la IA deja de responder hasta entonces, sin ningún cobro." : ""}</p></details>`;
 }
 function renderAsistenteF4(){
   const cont = document.getElementById("asistenteContainer"); if(!cont) return;
@@ -10475,7 +10476,7 @@ function renderAsistenteF4(){
     <div class="frd-track-form" style="flex-wrap:wrap;">${Object.entries(TIPOS_CONSULTA_F4).map(([k,t])=>`<button type="button" class="${c && c.tipo===k ? "" : "frd-mini-btn"}" onclick="revisarConsultaUIF4('${k}')">${esc(t.titulo)}</button>`).join("")}</div>
     <div id="asistenteResultadoF4">${res ? `<h3 class="frd-sub-h">${esc(TIPOS_CONSULTA_F4[res.tipo].titulo)}</h3>${preauditoriaHTMLF4(res)}
       ${res.avisos.length ? `<div class="frd-validacion"><strong>Avisos de la aplicación (deterministas):</strong><ul>${res.avisos.map(a=>`<li>${esc(a.texto)}</li>`).join("")}</ul></div>` : `<p style="font-size:12px;">Sin avisos deterministas para este periodo.</p>`}
-      ${puedeEnviar ? `<div class="frd-track-form"><button type="button" onclick="enviarAgentesUIF4()">Enviar a los agentes (IA)…</button><span style="font-size:11.5px;">Costo máximo estimado US$ ${costoMaximoEstimadoF4(res).toFixed(2)}; se te pedirá confirmación.</span></div>` : ""}
+      ${puedeEnviar ? `<div class="frd-track-form"><button type="button" onclick="enviarAgentesUIF4()">Enviar a los agentes (IA)…</button><span style="font-size:11.5px;">${_estadoPasarelaF4 && _estadoPasarelaF4.gratuita ? "Sin costo (IA gratuita de Cloudflare, cupo diario)" : `Costo máximo estimado US$ ${costoMaximoEstimadoF4(res).toFixed(2)}`}; se te pedirá confirmación.</span></div>` : ""}
       ${resultadoIAHTMLF4(res)}` : ""}</div>
     <h3 class="frd-sub-h">Bitácora de consultas de esta empresa</h3>
     <div class="frd-track-form"><button type="button" class="frd-mini-btn" onclick="exportarBitacoraF4()">Exportar bitácora (JSON)</button><span style="font-size:11.5px;">Se conservan las últimas ${MAX_CONSULTAS_F4} consultas por empresa${agentesDeF4(emp).recortadas ? `; por espacio del navegador se quitaron ${agentesDeF4(emp).recortadas} consultas antiguas (exporta la bitácora para conservarlas)` : ""}.</span></div>
